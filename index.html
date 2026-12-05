@@ -99,7 +99,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 <div class="lock" id="lock"><h1>Something special is coming…</h1><p class="hand sub">your surprise opens in</p>
 <div class="cd" role="timer"><div><b id="d">0</b><span>days</span></div><div><b id="h">0</b><span>hours</span></div><div><b id="m">0</b><span>min</span></div><div><b id="s">0</b><span>sec</span></div></div>
 <p class="hand sub" style="margin:0">no peeking 🤍</p><button class="lnk" id="peek">I have access</button>
-<form id="pw" onsubmit="return false"><input id="pass" type="password" placeholder="password" autocomplete="off" aria-label="Password"><button class="pill" id="go">Enter</button></form><p id="err" role="alert"></p></div>
+<form id="pw" onsubmit="return false"><input id="pass" type="password" placeholder="password" autocomplete="off" aria-label="Password"><button class="pill" id="go">Enter</button></form><p id="err" role="alert"></p><p style="position:fixed;bottom:.6rem;left:0;right:0;margin:0;font-size:.7rem;opacity:.35">v3</p></div>
 <canvas id="c" aria-label="A bouquet of red roses, white flowers and a pink lily in black and kraft paper, drawn in text characters"></canvas>
 <div id="cine"><div class="cbar t"></div><div class="cbar b"></div><div id="cprog"><i></i></div><div id="cst"></div><div class="vig"></div><div class="grain"></div><p id="ccap"></p><div id="ctitle">Our moments<small>a little movie, just for you</small></div><button class="x" id="cx" aria-label="Close">✕</button><button class="pill" id="cend">Read my letter 💌</button></div>
 <div id="tz" aria-live="polite"></div><button class="pill nb" id="nextBtn" style="display:none"></button>
@@ -141,7 +141,7 @@ var CONFIG = {
     "I hope this year gives you everything you deserve and more. I’ll be right next to you for every moment of it, cheering the loudest.",
     "Make a wish tonight. And know that I’m going to spend my life helping it come true."
   ],
-  photos: ["photos/1.jpg","photos/2.jpg","photos/3.jpg","photos/4.jpg","photos/5.jpg","photos/6.jpg"],  /* add photos as data URIs, 6 slots */
+  photos: ["photo/1.JPG","photo/2.JPG","photo/3.JPG","photo/4.JPG","photo/5.JPG","photo/6.JPG"],  /* add photos as data URIs, 6 slots */
   captions: ["Our first adventure","That smile","My favorite day","Just us","Forever kind of love","Many more to come"]
 };
 
@@ -363,7 +363,7 @@ function startCine(){stopCine();cineOn=true;var st=$('cst');st.innerHTML='';
  cineT.push(setTimeout(function(){$('ctitle').classList.remove('on');playCine(0)},3000))}
 function tryPic(k,d){var n=k+1,c=[],dirs=['photos/','Photos/','photo/','images/','pics/',''],ex=['jpg','jpeg','png','JPG','JPEG','PNG','webp'];
  if(CONFIG.photos[k])c.push(CONFIG.photos[k]);dirs.forEach(function(r){ex.forEach(function(e){c.push(r+n+'.'+e)})});
- (function nx(i){if(i>=c.length)return;var im=new Image();im.alt='';im.onload=function(){d.replaceChild(im,d.firstChild)};im.onerror=function(){nx(i+1)};im.src=c[i]})(0)}
+ (function nx(i){if(i>=c.length){d.firstChild.innerHTML='<div style="text-align:center">📸<br><span style="font-size:1rem">not found: '+c[0]+'</span></div>';return}var im=new Image();im.alt='';im.onload=function(){d.replaceChild(im,d.firstChild)};im.onerror=function(){nx(i+1)};im.src=c[i]})(0)}
 function playCine(k){if(!cineOn)return;var sl=$('cst').children,cp=$('ccap');
  if(k>=sl.length){cp.classList.remove('on');cineT.push(setTimeout(function(){cp.textContent='…and I want a thousand more.';cp.classList.add('on');$('cend').classList.add('on')},1200));return}
  if(k>0)sl[k-1].classList.remove('on');var e=sl[k];e.classList.add('on');e.firstChild.style.animation='none';void e.offsetWidth;e.firstChild.style.animation='';
