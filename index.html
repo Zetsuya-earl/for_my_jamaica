@@ -189,23 +189,46 @@ function buildLil(){var r=rng(5),names=['RED','PINK','WHITE','YEL','BURG','PEACH
   }
   LIL=arr;}
 function lily(p,x,y,b,rot){
+  // Layered, softly cupped petals for a fuller, more natural flower.
   ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(1,1-p.f*b);
-  var m=cl(b*3),L=p.R*(.4+.6*b),w=p.R*(.16+.26*b);
-  for(var i=0;i<6;i++){
-    var closed=-Math.PI/2+(i-2.5)*.1, open=-Math.PI/2+(i-2.5)*Math.PI/3, a=closed+(open-closed)*b;
-    ctx.save();ctx.rotate(a);
-    var g=ctx.createLinearGradient(0,0,L,0);
-    g.addColorStop(0,mix('#8fb12e',p.pal[0],m));g.addColorStop(.5,mix('#a8c240',p.pal[1],m));g.addColorStop(1,mix('#c9d85c',p.pal[2],m));
-    ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(L*.3,-w,L*.75,-w*.7,L,0);ctx.bezierCurveTo(L*.75,w*.7,L*.3,w,0,0);
-    ctx.fillStyle=g;ctx.fill();
-    if(b>.5){ctx.strokeStyle=p.pal[0];ctx.globalAlpha=(b-.5)*1.4;ctx.lineWidth=U*.007;ctx.beginPath();ctx.moveTo(L*.1,0);ctx.lineTo(L*.7,0);ctx.stroke()}
-    ctx.restore();
-  }
-  if(b>.55){
-    ctx.strokeStyle='#d7772f';ctx.fillStyle='#c4531d';ctx.lineWidth=U*.006;
-    for(var j=0;j<5;j++){var a2=-Math.PI/2+(j-2)*.45,l=p.R*.55*b;
-      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a2)*l,Math.sin(a2)*l);ctx.stroke();
-      ctx.beginPath();ctx.arc(Math.cos(a2)*l,Math.sin(a2)*l,U*.01,0,7);ctx.fill()}
+  var m=cl(b*3),R=p.R*(.72+.28*b),rings=[
+    {n:9,scale:1,reach:1.02,width:.39,offset:0},
+    {n:8,scale:.76,reach:.82,width:.34,offset:.22},
+    {n:7,scale:.51,reach:.63,width:.30,offset:.45}
+  ];
+  rings.forEach(function(ring,ri){
+    for(var i=0;i<ring.n;i++){
+      ctx.save();ctx.rotate(i*6.2832/ring.n+ring.offset);
+      var L=R*ring.reach*(.72+.28*b),w=R*ring.width*(.68+.32*b);
+      var g=ctx.createLinearGradient(0,0,0,-L);
+      g.addColorStop(0,mix('#8c9e35',p.pal[0],m));
+      g.addColorStop(.28,mix(p.pal[0],p.pal[1],.58));
+      g.addColorStop(.72,mix(p.pal[1],p.pal[2],.55));
+      g.addColorStop(1,p.pal[2]);
+      ctx.beginPath();
+      ctx.moveTo(-w*.12,0);
+      ctx.bezierCurveTo(-w*.72,-L*.18,-w*.78,-L*.72,-w*.12,-L);
+      ctx.quadraticCurveTo(0,-L*1.12,w*.12,-L);
+      ctx.bezierCurveTo(w*.78,-L*.72,w*.72,-L*.18,w*.12,0);
+      ctx.quadraticCurveTo(0,R*.12,-w*.12,0);
+      ctx.fillStyle=g;ctx.fill();
+      ctx.strokeStyle=mix(p.pal[0],p.pal[1],.4);ctx.globalAlpha=.28;ctx.lineWidth=R*.012;ctx.stroke();
+      // Delicate central vein and a subtle highlight along the petal.
+      ctx.globalAlpha=.25;ctx.strokeStyle=p.pal[2];ctx.lineWidth=R*.018;
+      ctx.beginPath();ctx.moveTo(0,-R*.08);ctx.quadraticCurveTo(-w*.08,-L*.48,0,-L*.88);ctx.stroke();
+      ctx.globalAlpha=.12;ctx.strokeStyle='#fff8ef';ctx.lineWidth=R*.025;
+      ctx.beginPath();ctx.moveTo(-w*.2,-L*.24);ctx.quadraticCurveTo(-w*.42,-L*.55,-w*.17,-L*.76);ctx.stroke();
+      ctx.restore();
+    }
+  });
+  // Warm, dimensional flower heart with fine stamens.
+  var cr=R*.19,core=ctx.createRadialGradient(-cr*.25,-cr*.35,cr*.08,0,0,cr*1.35);
+  core.addColorStop(0,'#fff2a8');core.addColorStop(.45,p.pal[2]);core.addColorStop(1,p.pal[0]);
+  ctx.globalAlpha=1;ctx.fillStyle=core;ctx.beginPath();ctx.arc(0,0,cr,0,7);ctx.fill();
+  for(var j=0;j<11;j++){
+    var a=j*6.2832/11,sl=R*(.18+(j%3)*.025),sx=Math.cos(a)*cr*.35,sy=Math.sin(a)*cr*.35;
+    ctx.strokeStyle='#d58a35';ctx.lineWidth=R*.018;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(Math.cos(a)*sl,Math.sin(a)*sl);ctx.stroke();
+    ctx.fillStyle=j%2?'#fff0a0':'#b95a37';ctx.beginPath();ctx.arc(Math.cos(a)*sl,Math.sin(a)*sl,R*.035,0,7);ctx.fill();
   }
   ctx.restore();
 }
